@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Employee</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card-custom {
+            max-width: 600px; /* Increased card size */
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="d-flex justify-content-center align-items-center vh-100 mt-5 mb-5">
+        <div class="card card-custom shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title mb-4 text-center">Create Employee</h3>
+               <form method="POST" 
+                    action="{% if is_edit %}{% url 'edit-employee' employee.id %}{% else %}{% url 'create-employee' %}{% endif %}" 
+                    enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" name="name" id="user_name" 
+                            value="{{ employee.name|default:'' }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" id="user_email" 
+                            value="{{ employee.email|default:'' }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="text" class="form-control" name="password" id="user_password" 
+                            value="{{ employee.password|default:'' }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea class="form-control" name="address" id="user_address" rows="3" required>{{ employee.address|default:'' }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="picture" class="form-label">Picture</label>
+                        <input class="form-control" type="file" name="picture" id="user_picture" accept="image/*">
+                        {% if employee.picture %}
+                            <img src="{{ employee.picture.url }}" alt="Profile Picture" class="mt-2" style="width:100px; height:100px; object-fit:cover;">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-flex justify-content-center mt-5 mb-2">
+                        <button type="submit" class="btn btn-primary" style="width: 150px;">
+                            {% if is_edit %} Update {% else %} Submit {% endif %}
+                        </button>
+                        <a href="{% url 'employee-list' %}" class="btn btn-danger ms-3" style="width: 150px;">
+                            Back
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
